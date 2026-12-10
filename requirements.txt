@@ -1,0 +1,53 @@
+# Web framework
+fastapi>=0.115.5
+uvicorn[standard]>=0.32.1
+
+# Database
+sqlalchemy>=2.0.36
+alembic>=1.14.0
+asyncpg>=0.30.0
+psycopg[binary]>=3.2.3
+
+# Redis
+redis[hiredis]>=5.2.1
+
+# Auth & security
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+bcrypt>=4.0.0,<4.1.0
+python-multipart>=0.0.12
+
+# Validation & settings
+pydantic[email]>=2.10.3
+pydantic-settings>=2.6.1
+email-validator>=2.2.0
+
+# HTTP client (provider integrations)
+httpx>=0.28.1
+
+# Scheduling
+apscheduler>=3.10.4
+
+# PDF & CSV generation
+reportlab>=4.2.5
+
+# Email
+resend>=2.5.0
+
+# Observability
+sentry-sdk[fastapi]>=2.19.2
+structlog>=24.4.0
+
+# Testing
+pytest>=8.3.4
+pytest-asyncio>=0.24.0
+pytest-cov>=6.0.0
+pytest-env>=1.1.5
+fakeredis>=2.26.1
+anyio>=4.7.0
+
+# Async SQLite driver (tests only)
+aiosqlite>=0.20.0
+
+# Dev utilities
+python-dotenv>=1.0.1
