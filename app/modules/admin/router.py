@@ -240,3 +240,45 @@ async def update_admin_profile(
 ):
     updated = await service.update_admin_profile(db, admin, data)
     return AdminProfileResponse.model_validate(updated)
+
+
+@router.post("/auth/setup", response_model=AdminTokenResponse, include_in_schema=True)
+async def setup_first_admin(
+    data: AdminLoginRequest,
+    db: DBSession,
+):
+    """
+    One-time endpoint to create the first admin account.
+    Returns 409 if any admin already exists — cannot be used to create a second admin.
+    """
+    from sqlalchemy import select, func
+    count_result = await db.execute(select(func.count()).select_from(Admin))
+    count = count_result.scalar_one()
+    if count > 0:
+        from app.core.exceptions import DuplicateEmailError
+        raise DuplicateEmailError()
+
+    from app.core.enums import AdminRole
+    from app.core.security import hash_password, validate_password_strength
+    errors = validate_password_strength(data.password)
+    if errors:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=422, detail=" ".join(errors))
+
+    admin = Admin(
+        first_name="Platform",
+        last_name="Admin",
+        email=data.email.lower(),
+        hashed_password=hash_password(data.password),
+        role=AdminRole.SUPER_ADMIN,
+        is_active=True,
+    )
+    db.add(admin)
+    await db.flush()
+
+    from app.core.security import create_admin_access_token
+    token = create_admin_access_token(admin.id)
+    return AdminTokenResponse(
+        access_token=token,
+        expires_in=settings.access_token_expire_minutes * 60,
+    )
