@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, Query, Request
 from app.config import get_settings
 from app.core.dependencies import CurrentAdmin, DBSession
 from app.modules.admin import service
+from app.modules.admin.models import Admin
 from app.modules.admin.schemas import (
     AdminForgotPasswordRequest,
     AdminLoginRequest,
